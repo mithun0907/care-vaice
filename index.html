@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f4">
+  <title>Care vAIce — care in your words</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #173b35;
+      --muted: #77867f;
+      --green: #126b58;
+      --green-dark: #0d5849;
+      --mint: #e3f2eb;
+      --paper: #ffffff;
+      --bg: #f4f7f4;
+      --line: #e3eae4;
+      --amber: #fff5dd;
+      --red: #b5453d;
+      --shadow: 0 14px 40px #173b350d;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "DM Sans", sans-serif; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    .screen { min-height: 100vh; }
+    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .login-card { width: min(100%, 460px); background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 34px; box-shadow: var(--shadow); }
+    .brand { display: flex; align-items: center; gap: 11px; font: 800 21px Manrope, sans-serif; letter-spacing: -.5px; }
+    .brandmark { display: grid; place-items: center; width: 38px; height: 38px; color: white; background: var(--green); border-radius: 13px; }
+    .brandmark svg { width: 22px; height: 22px; }
+    .login-card h1 { margin: 29px 0 7px; font: 800 28px Manrope, sans-serif; letter-spacing: -.8px; }
+    .login-card > p { margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .field { display: grid; gap: 7px; margin-bottom: 14px; }
+    .field label { font-size: 12px; font-weight: 700; }
+    .input, .select, .textarea { width: 100%; padding: 12px 13px; color: var(--ink); border: 1px solid var(--line); border-radius: 11px; outline: none; background: #fcfdfc; }
+    .textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
+    .input:focus, .select:focus, .textarea:focus { border-color: #75b29f; box-shadow: 0 0 0 3px #126b5814; }
+    .fineprint { color: var(--muted); font-size: 11px; line-height: 1.5; margin-top: 12px; }
+    .primary, .secondary, .icon-button { border-radius: 11px; font-weight: 700; }
+    .primary { padding: 12px 16px; color: white; background: var(--green); border: 0; }
+    .primary:hover { background: var(--green-dark); }
+    .secondary { padding: 10px 13px; color: var(--ink); background: white; border: 1px solid var(--line); }
+    .secondary:hover { background: #f7faf8; }
+    .full { width: 100%; }
+    .app-shell { max-width: 1280px; margin: auto; padding: 18px 28px 46px; }
+    .topbar { height: 58px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button { width: 40px; height: 40px; display: grid; place-items: center; color: var(--ink); background: white; border: 1px solid var(--line); font-size: 17px; }
+    .lang-control { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: white; }
+    .lang-control .select { width: 72px; padding: 3px 4px; border: 0; background: transparent; font-weight: 700; }
+    .profile-bubble { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--green); background: #d9eae1; font-size: 13px; font-weight: 700; }
+    .page-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 22px; }
+    .eyebrow { color: var(--green); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 8px; }
+    .page-title h1 { margin: 0 0 6px; font: 800 clamp(27px, 4vw, 37px) Manrope, sans-serif; letter-spacing: -1.2px; }
+    .page-title p { margin: 0; color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: start; }
+    .stack { display: grid; gap: 18px; }
+    .card { overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 19px; box-shadow: var(--shadow); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 19px 21px 16px; border-bottom: 1px solid #edf1ed; }
+    .card-head h2 { margin: 0; font: 700 17px Manrope, sans-serif; }
+    .card-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .card-body { padding: 20px 21px; }
+    .chip { padding: 6px 9px; color: var(--green); background: var(--mint); border-radius: 99px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .field-label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 12px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 12px; font-weight: 400; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 12px 0 16px; }
+    .toolbar-group { display: flex; gap: 8px; align-items: center; }
+    .mic-button, .upload-button { display: flex; align-items: center; gap: 7px; padding: 9px 11px; color: var(--green); background: #f2faf6; border: 1px solid #cde2d8; border-radius: 10px; font-size: 12px; font-weight: 700; }
+    .mic-button.recording { color: var(--red); background: #fff0ef; border-color: #f0c4bf; }
+    .mic-symbol { font-size: 17px; line-height: 1; }
+    .upload-button input { display: none; }
+    .draft, .panel { margin-top: 15px; padding: 14px; border: 1px solid #cde3d7; border-radius: 13px; background: #f5fbf7; }
+    .draft h3, .panel h3 { margin: 0 0 8px; font: 700 14px Manrope, sans-serif; }
+    .draft p, .panel p { margin: 0; color: #50685f; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+    .confirm { display: flex; gap: 8px; align-items: flex-start; margin-top: 11px; color: #536c61; font-size: 11px; line-height: 1.5; }
+    .confirm input { margin-top: 2px; accent-color: var(--green); }
+    .section { margin-top: 19px; padding-top: 18px; border-top: 1px solid #edf1ed; }
+    .section h3 { margin: 0 0 5px; font: 700 14px Manrope, sans-serif; }
+    .section > p { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .notice { display: flex; gap: 9px; padding: 12px; color: #775b23; background: var(--amber); border: 1px solid #f3e3b8; border-radius: 12px; font-size: 11px; line-height: 1.5; }
+    .notice b { display: block; margin-bottom: 2px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .form-grid .wide { grid-column: 1 / -1; }
+    .reminder-row, .price-row, .history-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid #edf1ed; }
+    .reminder-row:last-child, .price-row:last-child, .history-row:last-child { border-bottom: 0; }
+    .item-title { font-size: 13px; font-weight: 700; }
+    .item-detail { margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .time-pill { padding: 6px 9px; color: var(--green); background: var(--mint); border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .empty-state { padding: 20px 14px; color: var(--muted); background: #fafcfa; border: 1px dashed #d4dfd8; border-radius: 12px; text-align: center; font-size: 12px; line-height: 1.5; }
+    .menu-backdrop { position: fixed; inset: 0; z-index: 5; background: #112b251f; }
+    .side-menu { position: fixed; z-index: 6; inset: 0 auto 0 0; display: flex; flex-direction: column; width: min(300px, 84vw); padding: 22px; background: white; box-shadow: 16px 0 40px #173b3518; transform: translateX(-105%); transition: transform .2s ease; }
+    .side-menu.open { transform: translateX(0); }
+    .menu-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+    .menu-nav { display: grid; gap: 7px; }
+    .menu-nav button, .menu-profile { padding: 12px; color: var(--ink); background: transparent; border: 0; border-radius: 10px; text-align: left; font-weight: 600; }
+    .menu-nav button.active, .menu-nav button:hover, .menu-profile:hover { color: var(--green); background: #edf7f1; }
+    .menu-profile { margin-top: auto; border-top: 1px solid var(--line); border-radius: 0; padding-top: 17px; }
+    .overlay { position: fixed; inset: 0; z-index: 12; display: grid; place-items: center; padding: 20px; background: #14292255; }
+    .dialog { width: min(100%, 460px); max-height: 90vh; overflow: auto; padding: 22px; background: white; border-radius: 18px; box-shadow: 0 24px 80px #091a1540; }
+    .dialog h2 { margin: 0 0 8px; font: 700 19px Manrope, sans-serif; }
+    .dialog > p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .toast { position: fixed; z-index: 20; bottom: 20px; left: 50%; padding: 11px 16px; color: white; background: var(--ink); border-radius: 11px; font-size: 12px; opacity: 0; transform: translate(-50%, 12px); transition: .2s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .loading { position: fixed; z-index: 11; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 9px; padding: 12px 14px; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 99px; box-shadow: var(--shadow); font-size: 12px; }
+    .spinner { width: 14px; height: 14px; border: 2px solid #d8e9df; border-top-color: var(--green); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .price-tag { padding: 5px 8px; color: #765c27; background: var(--amber); border-radius: 99px; font-size: 10px; font-weight: 700; }
+    .alert-card { width: min(100%, 380px); padding: 26px; background: white; border-radius: 22px; text-align: center; }
+    .alert-icon { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 13px; color: var(--green); background: var(--mint); border-radius: 18px; font-size: 25px; }
+    .alert-card h2 { margin: 0 0 7px; font: 800 22px Manrope, sans-serif; }
+    .alert-card p { margin: 0 0 19px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .alert-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .page-footer { margin-top: 22px; color: #87958e; text-align: center; font-size: 10px; }
+    /* Care vAIce visual refresh: make the voice action the first clear step. */
+    :root {
+      --ink: #173b35;
+      --muted: #71827a;
+      --green: #126b58;
+      --green-dark: #0b5648;
+      --mint: #e6f3ec;
+      --bg: #f5f7f2;
+      --line: #e2e9e2;
+      --shadow: 0 18px 48px #153d3210;
+    }
+    body { background: #f5f7f2; }
+    .login-wrap { padding: 30px; background: #edf3ed; }
+    .login-shell { width: min(100%, 1020px); min-height: 620px; display: grid; grid-template-columns: 1fr .88fr; overflow: hidden; background: white; border-radius: 30px; box-shadow: 0 28px 80px #173b3517; }
+    .login-story { display: flex; flex-direction: column; padding: 44px; color: white; background: #123f35; position: relative; overflow: hidden; }
+    .login-story::after { content: ""; position: absolute; width: 350px; height: 350px; right: -150px; bottom: -155px; border: 1px solid #ffffff26; border-radius: 50%; box-shadow: 0 0 0 32px #ffffff08, 0 0 0 70px #ffffff06; }
+    .login-story .brand { position: relative; z-index: 1; color: white; }
+    .login-story .brandmark { color: #123f35; background: #c4e5c9; }
+    .story-main { position: relative; z-index: 1; margin: auto 0; padding: 56px 0; }
+    .story-kicker { margin-bottom: 17px; color: #b5dabb; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; }
+    .story-main h2 { max-width: 400px; margin: 0 0 16px; font: 800 clamp(32px, 4vw, 46px)/1.08 Manrope, sans-serif; letter-spacing: -1.7px; }
+    .story-main p { max-width: 360px; color: #d5e4d9; font-size: 15px; line-height: 1.7; }
+    .story-points { display: grid; gap: 13px; margin-top: 31px; }
+    .story-point { display: flex; align-items: center; gap: 12px; color: #eff6f0; font-size: 13px; }
+    .story-point span { display: grid; place-items: center; width: 25px; height: 25px; color: #123f35; background: #c4e5c9; border-radius: 50%; font-size: 10px; font-weight: 800; }
+    .story-foot { position: relative; z-index: 1; color: #a8c6b0; font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
+    .login-card { align-self: center; width: 100%; padding: 46px; border: 0; border-radius: 0; box-shadow: none; }
+    .login-card > .brand { display: none; }
+    .login-card h1 { margin: 0 0 8px; font-size: 27px; }
+    .login-card > p { margin-bottom: 22px; }
+    .login-card .input { min-height: 46px; border-radius: 12px; background: #fbfcfa; }
+    .login-card .primary { min-height: 48px; margin-top: 4px; border-radius: 13px; }
+    .app-shell { max-width: 1320px; padding: 22px 36px 42px; }
+    .topbar { height: 64px; padding: 0 18px; margin-bottom: 36px; background: #ffffffc9; border: 1px solid #e9eee8; border-radius: 18px; }
+    .brand { gap: 10px; font-size: 19px; }
+    .brandmark { border-radius: 12px; }
+    .icon-button { border-radius: 13px; transition: background .16s, transform .16s; }
+    .icon-button:hover { background: #edf7f1; transform: translateY(-1px); }
+    .lang-control { min-height: 40px; padding: 7px 9px; border-radius: 13px; }
+    .profile-bubble { width: 38px; height: 38px; border: 2px solid white; box-shadow: 0 0 0 1px #d9e8df; }
+    .page-title { margin-bottom: 25px; }
+    .page-title h1 { font-size: clamp(31px, 4.4vw, 43px); letter-spacing: -1.8px; }
+    .page-title p { font-size: 15px; }
+    .grid { grid-template-columns: minmax(0, 1.13fr) minmax(310px, .87fr); gap: 22px; }
+    .stack { gap: 22px; }
+    .card { border-color: #e6ece6; border-radius: 23px; box-shadow: 0 12px 40px #1c47350a; }
+    .card-head { padding: 22px 24px 18px; }
+    .card-head h2 { font-size: 18px; letter-spacing: -.3px; }
+    .card-head p { font-size: 13px; }
+    .card-body { padding: 22px 24px 24px; }
+    .chip { letter-spacing: .4px; }
+    .voice-stage { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 160px; margin-bottom: 20px; padding: 20px 23px; color: white; background: linear-gradient(112deg, #154c3f, #16745e); border-radius: 19px; }
+    .voice-copy { max-width: 250px; }
+    .voice-copy .voice-kicker { color: #b9dfc7; font-size: 10px; font-weight: 700; letter-spacing: 1.3px; }
+    .voice-copy h3 { margin: 9px 0 5px; font: 700 19px Manrope, sans-serif; letter-spacing: -.4px; }
+    .voice-copy p { margin: 0; color: #d4e8db; font-size: 12px; line-height: 1.5; }
+    .voice-trigger { display: grid; justify-items: center; gap: 7px; min-width: 92px; padding: 0; color: white; background: transparent; border: 0; }
+    .voice-orb { display: grid; place-items: center; width: 68px; height: 68px; color: var(--green); background: #effaf0; border: 7px solid #a9d7b9; border-radius: 50%; box-shadow: 0 0 0 7px #ffffff16; transition: transform .18s, box-shadow .18s; }
+    .voice-trigger:hover .voice-orb { transform: scale(1.04); box-shadow: 0 0 0 10px #ffffff22; }
+    .voice-trigger.recording .voice-orb { color: white; background: #c6584d; border-color: #f3c4b9; animation: pulse 1s ease-in-out infinite; }
+    .voice-label { font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .mic-svg { width: 23px; height: 23px; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 13px #ffffff25; } }
+    .textarea { min-height: 118px; padding: 15px 16px; border-radius: 15px; background: #fbfcfa; font-size: 14px; }
+    .field-label { margin-bottom: 10px; font-size: 13px; }
+    .toolbar { margin: 10px 0 17px; }
+    .mic-button { display: none; }
+    .upload-button { min-height: 40px; padding: 10px 13px; border-radius: 11px; }
+    .primary { border-radius: 12px; transition: transform .15s, background .15s; }
+    .primary:hover { transform: translateY(-1px); }
+    .section { margin-top: 22px; padding-top: 20px; }
+    .notice { border-radius: 14px; }
+    .reminder-row, .price-row, .history-row { padding: 15px 0; }
+    .empty-state { border-radius: 15px; }
+    .side-menu { padding: 25px 20px; }
+    .menu-nav button, .menu-profile { border-radius: 12px; }
+    .page-footer { margin-top: 24px; font-size: 11px; }
+    @media (max-width: 820px) {
+      .app-shell { padding: 13px 14px 36px; }
+      .grid { grid-template-columns: 1fr; }
+      .topbar { margin-bottom: 22px; }
+      .page-title { align-items: flex-start; flex-direction: column; }
+      .login-shell { min-height: auto; max-width: 560px; grid-template-columns: 1fr; }
+      .login-story { min-height: 290px; padding: 29px; }
+      .story-main { padding: 34px 0 24px; }
+      .story-main h2 { max-width: 460px; font-size: 35px; }
+      .story-points { grid-template-columns: 1fr 1fr; }
+      .story-foot { display: none; }
+      .login-card { padding: 32px; }
+    }
+    @media (max-width: 480px) {
+      .login-wrap { padding: 12px; }
+      .login-story { min-height: 250px; padding: 24px; }
+      .story-main { padding: 27px 0 18px; }
+      .story-main h2 { font-size: 31px; }
+      .story-main p { font-size: 13px; }
+      .story-points { grid-template-columns: 1fr; gap: 8px; margin-top: 18px; }
+      .login-card { padding: 26px 22px; }
+      .card-body { padding: 16px; }
+      .card-head { padding: 16px; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .wide { grid-column: auto; }
+      .top-actions { gap: 6px; }
+      .app-shell { padding: 10px 12px 28px; }
+      .topbar { height: 56px; padding: 0 10px; }
+      .topbar .brand { gap: 7px; font-size: 16px; }
+      .topbar .brandmark { display: none; }
+      .voice-stage { min-height: 140px; padding: 18px; }
+      .voice-copy h3 { font-size: 16px; }
+      .voice-orb { width: 60px; height: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="screen login-wrap" id="loginScreen">
+    <div class="login-shell">
+      <aside class="login-story">
+        <div class="brand"><span class="brandmark" aria-hidden="true">♥</span><span>Care vAIce</span></div>
+        <div class="story-main">
+          <div class="story-kicker">CARE, IN YOUR WORDS</div>
+          <h2>Good care starts with being heard.</h2>
+          <p>Speak naturally. Keep your doctor-confirmed instructions clear and close.</p>
+          <div class="story-points">
+            <div class="story-point"><span>1</span> Share what you’re feeling</div>
+            <div class="story-point"><span>2</span> Review your care note</div>
+            <div class="story-point"><span>3</span> Remember confirmed instructions</div>
+          </div>
+        </div>
+        <div class="story-foot">A VOICE-FIRST HEALTHCARE PROTOTYPE</div>
+      </aside>
+      <div class="login-card">
+        <h1>Welcome to Care vAIce</h1>
+        <p>Start with a demo profile to explore the prototype.</p>
+        <form id="loginForm">
+          <div class="field"><label for="profileName">Name</label><input class="input" id="profileName" placeholder="Demo name" required></div>
+          <div class="field"><label for="profileAge">Age</label><input class="input" id="profileAge" type="number" min="1" max="120" placeholder="Age" required></div>
+          <div class="field"><label for="profileEmail">Email</label><input class="input" id="profileEmail" type="email" placeholder="demo@example.com" required></div>
+          <div class="field"><label for="profilePhone">Phone</label><input class="input" id="profilePhone" type="tel" placeholder="Demo phone number" required></div>
+          <button class="primary full" type="submit">Continue to Care vAIce <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="fineprint">Prototype profile only. Use fictional details; information stays in this browser. No account is created.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="appScreen">
+    <aside class="side-menu" id="sideMenu" aria-label="Main navigation">
+      <div class="menu-top">
+        <div class="brand"><span class="brandmark" aria-hidden="true">♥</span><span>Care vAIce</span></div>
+        <button class="icon-button" id="closeMenu" aria-label="Close menu">×</button>
+      </div>
+      <nav class="menu-nav">
+        <button data-page="home" class="active">⌂ &nbsp; Home</button>
+        <button data-page="history">◷ &nbsp; History</button>
+        <button data-page="prices">⌕ &nbsp; Price comparison</button>
+        <button data-page="reminders">♧ &nbsp; Reminders</button>
+      </nav>
+      <button class="menu-profile" data-page="profile">♙ &nbsp; Profile & demo details</button>
+    </aside>
+    <div class="menu-backdrop hidden" id="menuBackdrop"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand"><button class="icon-button" id="openMenu" aria-label="Open menu">☰</button><span class="brandmark" aria-hidden="true">♥</span><span>Care vAIce</span></div>
+        <div class="top-actions">
+          <div class="lang-control" title="Choose app and speech language"><span aria-hidden="true">⌕</span><select class="select" id="languageSelect" aria-label="Language"><option value="en-IN">EN</option><option value="hi-IN">हिंदी</option><option value="ta-IN">தமிழ்</option><option value="bn-IN">বাংলা</option></select></div>
+          <div class="profile-bubble" id="profileInitial">D</div>
+        </div>
+      </header>
+      <main id="pageContent"></main>
+      <footer class="page-footer">Demo only · Not medical advice · Confirm care instructions with a qualified health professional</footer>
+    </div>
+  </section>
+
+  <div class="overlay hidden" id="dialogOverlay" role="dialog" aria-modal="true"></div>
+  <div class="overlay hidden" id="alertOverlay" role="alertdialog" aria-modal="true"></div>
+  <div class="loading hidden" id="loading"><span class="spinner"></span><span id="loadingText">Preparing your note…</span></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const STORAGE_KEY = "carevoice-demo-v1";
+    const blankState = { profile: null, notes: [], medicines: [], activePage: "home" };
+    let state = loadState();
+    let speechRecognition = null;
+    let isRecording = false;
+    let activeSpeechButton = null;
+    let activeSpeechTarget = null;
+    let speechBaseText = "";
+    let pendingNote = "";
+
+    function loadState() {
+      try { return { ...blankState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+      catch { return { ...blankState }; }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function safeText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    }
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function setLoading(show, message = "Preparing your note…") {
+      $("loadingText").textContent = message;
+      $("loading").classList.toggle("hidden", !show);
+    }
+
+    function openMenu() {
+      $("sideMenu").classList.add("open");
+      $("menuBackdrop").classList.remove("hidden");
+    }
+
+    function closeMenu() {
+      $("sideMenu").classList.remove("open");
+      $("menuBackdrop").classList.add("hidden");
+    }
+
+    function navigate(page) {
+      state.activePage = page;
+      saveState();
+      closeMenu();
+      renderPage();
+    }
+
+    function showApp() {
+      $("loginScreen").classList.add("hidden");
+      $("appScreen").classList.remove("hidden");
+      $("profileInitial").textContent = (state.profile?.name || "D").slice(0, 1).toUpperCase();
+      renderPage();
+    }
+
+    function heading(kicker, title, subtitle, action = "") {
+      return `<div class="page-title"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;
+    }
+
+    function card(title, subtitle, body, chip = "") {
+      return `<section class="card"><header class="card-head"><div><h2>${title}</h2><p>${subtitle}</p></div>${chip ? `<span class="chip">${chip}</span>` : ""}</header><div class="card-body">${body}</div></section>`;
+    }
+
+    function renderPage() {
+      if (!state.profile) { $("loginScreen").classList.remove("hidden"); $("appScreen").classList.add("hidden"); return; }
+      const content = $("pageContent");
+      const pages = { home: homePage, history: historyPage, prices: pricesPage, reminders: remindersPage, profile: profilePage };
+      content.innerHTML = (pages[state.activePage] || homePage)();
+      document.querySelectorAll(".menu-nav button").forEach((button) => button.classList.toggle("active", button.dataset.page === state.activePage));
+      bindPageActions();
+    }
+
+    function homePage() {
+      const noteCard = card("Your visit note", "Capture what you want your health worker to know.", `
+        <div class="voice-stage">
+          <div class="voice-copy"><div class="voice-kicker">VOICE NOTE</div><h3>Speak in your own words</h3><p>Your words will appear in the note below as you talk.</p></div>
+          <button class="voice-trigger" id="symptomMic" aria-label="Start speaking"><span class="voice-orb"><svg class="mic-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="voice-label">Tap to speak</span></button>
+        </div>
+        <div class="field-label"><span>Your symptom note</span><span class="muted">Speak or type</span></div>
+        <textarea class="textarea" id="symptomInput" placeholder="Tell us what you want to discuss with your health worker…"></textarea>
+        <div class="toolbar"><div class="toolbar-group"><button class="upload-button" id="symptomPlus" aria-label="Add prescription">＋ Attach prescription</button></div><span class="muted">You can edit your words anytime</span></div>
+        <div class="field"><label for="noteLanguage">Language for your note</label><select class="select" id="noteLanguage"><option value="English">English</option><option value="Hindi">Hindi</option><option value="Tamil">Tamil</option><option value="Bengali">Bengali</option></select></div>
+        <button class="primary full" id="prepareNote">Review my note →</button>
+        <div id="noteReview"></div>
+        <div class="section"><h3>Prescription photo</h3><p>Choose a photo to attach to your visit note. This demo cannot read handwriting; confirm all details with a clinician or pharmacist.</p><label class="upload-button"><span>＋</span><span id="prescriptionLabel">Upload prescription</span><input id="prescriptionUpload" type="file" accept="image/*" capture="environment"></label></div>` , "01 · SYMPTOMS");
+      const medCard = card("Clinician-confirmed instructions", "Add details exactly as your doctor or pharmacist explained them.", `
+        <div class="notice"><span>✳</span><div><b>Check before saving</b>Care vAIce will not guess unclear medicine names, doses, or timings.</div></div>
+        <div class="section"><div class="field"><label for="clinicianText">Spoken or written clinician instruction</label><textarea class="textarea" id="clinicianText" style="min-height:80px" placeholder="Enter the instruction you were given"></textarea></div>
+        <div class="form-grid"><input class="input wide" id="medicineName" placeholder="Medicine name (confirmed)"><input class="input" id="medicineDose" placeholder="Dose (confirmed)"><input class="input" id="medicineWhen" placeholder="Timing / after food"><label class="field wide"><span>Reminder time</span><input class="input" id="medicineTime" type="time" value="20:00"></label></div>
+        <label class="confirm"><input id="medicineConfirm" type="checkbox"><span>I checked this information against instructions from my doctor or pharmacist.</span></label>
+        <button class="primary full" id="saveMedicine">Review reminder →</button></div>` , "02 · MEDICINES");
+      return `${heading("Your visit companion", "Start with what you’re feeling.", "Speak your concern, review your note, and keep confirmed instructions close.")}<div class="grid">${noteCard}<div class="stack">${medCard}${card("Your next reminders", "Medicine schedules you have confirmed", reminderPreview(), "LOCAL")}</div></div>`;
+    }
+
+    function reminderPreview() {
+      if (!state.medicines.length) return `<div class="empty-state">No reminders yet. Add a clinician-confirmed instruction to get started.</div>`;
+      return state.medicines.slice(0, 3).map((medicine) => `<div class="reminder-row"><div><div class="item-title">${safeText(medicine.name)} · ${safeText(medicine.dose)}</div><div class="item-detail">${safeText(medicine.when || "Follow clinician instructions")}</div></div><span class="time-pill">${safeText(medicine.time)}</span></div>`).join("") + `<button class="secondary full" data-go="reminders">View reminders</button>`;
+    }
+
+    function historyPage() {
+      const notes = state.notes.length ? state.notes.slice().reverse().map((note) => `<div class="history-row"><div><div class="item-title">Visit note · ${safeText(note.language)}</div><div class="item-detail">${safeText(note.text)}</div><div class="item-detail">${safeText(note.date)}</div></div></div>`).join("") : `<div class="empty-state">Your reviewed symptom notes will appear here.</div>`;
+      return `${heading("Your records", "History", "Notes saved on this device for this demo.")}${card("Visit notes", "Only notes you chose to save appear here", notes, "LOCAL")}`;
+    }
+
+    function pricesPage() {
+      return `${heading("Medicine costs", "Price comparison", "Compare clearly labeled sample prices; verify with each pharmacy.")}${card("Look up a medicine", "Search by name or attach a prescription image.", `
+        <div class="toolbar"><div class="toolbar-group"><button class="mic-button" id="priceMic"><span class="mic-symbol">🎙</span><span>Speak medicine name</span></button><button class="upload-button" id="pricePlus">＋</button></div><label class="upload-button"><span>Upload photo</span><input id="priceUpload" type="file" accept="image/*" capture="environment"></label></div>
+        <div class="form-grid"><input class="input wide" id="priceMedicine" placeholder="Enter medicine name"><button class="primary wide" id="comparePrices">Show sample comparison</button></div>
+        <div class="section" id="priceResults"><div class="empty-state">Enter a medicine to view sample comparison results.</div></div>`, "DEMO DATA")}`;
+    }
+
+    function remindersPage() {
+      const list = state.medicines.length ? state.medicines.map((medicine, index) => `<div class="reminder-row"><div><div class="item-title">${safeText(medicine.name)} (${safeText(medicine.dose)})</div><div class="item-detail">${safeText(medicine.when || "As confirmed by your clinician")}</div><div class="item-detail">Alarm: ${safeText(medicine.sound || "Gentle chime")} · Snooze: ${safeText(medicine.snooze || 5)} min</div></div><div class="toolbar-group"><span class="time-pill">${safeText(medicine.time)}</span><button class="secondary" data-edit="${index}">Edit</button><button class="secondary" data-alert="${index}" title="Preview alert">◷</button></div></div>`).join("") : `<div class="empty-state">No reminders saved. Add a confirmed instruction on Home.</div>`;
+      return `${heading("Your schedule", "Reminders", "Edit timing and sounds for confirmed instructions.")}${card("Medicine reminders", "You can change or remove a reminder at any time.", `${list}<div class="section"><button class="primary" data-go="home">＋ Add a reminder</button></div>`, "LOCAL")}`;
+    }
+
+    function profilePage() {
+      const profile = state.profile || {};
+      return `${heading("Demo profile", "Your details", "Edit the fictional profile used in this prototype.")}${card("Profile", "Stored only in this browser", `<form id="profileForm"><div class="field"><label for="editName">Name</label><input class="input" id="editName" value="${safeText(profile.name)}"></div><div class="field"><label for="editAge">Age</label><input class="input" id="editAge" type="number" min="1" max="120" value="${safeText(profile.age)}"></div><div class="field"><label for="editEmail">Email</label><input class="input" id="editEmail" type="email" value="${safeText(profile.email)}"></div><div class="field"><label for="editPhone">Phone</label><input class="input" id="editPhone" value="${safeText(profile.phone)}"></div><button class="primary" type="submit">Save demo profile</button><button class="secondary" type="button" id="clearDemo" style="margin-left:8px">Clear demo data</button></form>`, "DEMO")}`;
+    }
+
+    function bindPageActions() {
+      document.querySelectorAll("[data-go]").forEach((button) => button.onclick = () => navigate(button.dataset.go));
+      const prepare = $("prepareNote");
+      if (prepare) prepare.onclick = prepareSymptomNote;
+      const mic = $("symptomMic");
+      if (mic) mic.onclick = () => toggleDictation(mic, $("symptomInput"));
+      const plus = $("symptomPlus");
+      if (plus) plus.onclick = () => $("prescriptionUpload").click();
+      const photo = $("prescriptionUpload");
+      if (photo) photo.onchange = () => handlePrescriptionUpload(photo);
+      const saveMedicineButton = $("saveMedicine");
+      if (saveMedicineButton) saveMedicineButton.onclick = reviewMedicine;
+      const compare = $("comparePrices");
+      if (compare) compare.onclick = showPriceResults;
+      const priceMic = $("priceMic");
+      if (priceMic) priceMic.onclick = () => toggleDictation(priceMic, $("priceMedicine"));
+      const priceUpload = $("priceUpload");
+      if (priceUpload) priceUpload.onchange = () => priceUpload.files[0] && showToast("Photo selected. Demo cannot read prescription text.");
+      document.querySelectorAll("[data-edit]").forEach((button) => button.onclick = () => editReminder(Number(button.dataset.edit)));
+      document.querySelectorAll("[data-alert]").forEach((button) => button.onclick = () => showReminderAlert(Number(button.dataset.alert)));
+      const profileForm = $("profileForm");
+      if (profileForm) profileForm.onsubmit = saveProfile;
+      const clearButton = $("clearDemo");
+      if (clearButton) clearButton.onclick = clearDemo;
+    }
+
+    function prepareSymptomNote() {
+      const text = $("symptomInput").value.trim();
+      if (!text) { showToast("Say or type a few words first."); return; }
+      pendingNote = text;
+      setLoading(true, "Preparing a review draft…");
+      window.setTimeout(() => {
+        setLoading(false);
+        const language = $("noteLanguage").value;
+        $("noteReview").innerHTML = `<div class="draft"><h3>Review your note · ${safeText(language)}</h3><p>${safeText(pendingNote)}</p><div class="fineprint">This demo keeps your original wording. Translation and sending are not connected.</div><label class="confirm"><input type="checkbox" id="confirmNote"><span>I reviewed this note and want to save it to this device.</span></label><button class="primary full" id="saveNote">Save reviewed note</button></div>`;
+        $("saveNote").onclick = () => {
+          if (!$("confirmNote").checked) { showToast("Please review and confirm the note first."); return; }
+          state.notes.push({ text: pendingNote, language, date: new Date().toLocaleString() });
+          saveState();
+          showToast("Reviewed note saved in History.");
+        };
+      }, 550);
+    }
+
+    function handlePrescriptionUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      $("prescriptionLabel").textContent = file.name;
+      setLoading(true, "Opening prescription photo…");
+      window.setTimeout(() => {
+        setLoading(false);
+        showDialog("Prescription photo selected", "This prototype does not extract medicine details from handwriting. Ask your doctor or pharmacist to confirm every name, dose, and timing, then enter those details on the Home screen.", `<button class="primary" id="photoOkay">Understood</button>`);
+        $("photoOkay").onclick = closeDialog;
+      }, 450);
+    }
+
+    function reviewMedicine() {
+      const name = $("medicineName").value.trim();
+      const dose = $("medicineDose").value.trim();
+      const when = $("medicineWhen").value.trim();
+      const time = $("medicineTime").value;
+      const raw = $("clinicianText").value.trim();
+      if (!name || !dose || !time) { showToast("Enter the confirmed medicine, dose, and time."); return; }
+      if (!$("medicineConfirm").checked) { showToast("Confirm the details with your doctor or pharmacist first."); return; }
+      showDialog("Review reminder", `<b>${safeText(name)}</b> · ${safeText(dose)}<br>${safeText(when || "As confirmed by your clinician")}<br><br>Reminder time: <b>${safeText(time)}</b>${raw ? `<div class="fineprint">Instruction entered: “${safeText(raw)}”</div>` : ""}`, `<button class="secondary" id="cancelMedicine">Go back</button><button class="primary" id="confirmMedicine">Save reminder</button>`);
+      $("cancelMedicine").onclick = closeDialog;
+      $("confirmMedicine").onclick = () => {
+        state.medicines.push({ name, dose, when, time, sound: "Gentle chime", snooze: 5, confirmed: true });
+        saveState();
+        closeDialog();
+        renderPage();
+        showToast("Reminder saved on this device.");
+      };
+    }
+
+    function showPriceResults() {
+      const name = $("priceMedicine").value.trim();
+      if (!name) { showToast("Enter a medicine name to compare."); return; }
+      const retailers = [ ["MedPlus", "₹48"], ["Apollo Pharmacy", "₹52"], ["EasyPill", "₹46"] ];
+      $("priceResults").innerHTML = `<div class="notice"><span>ⓘ</span><div><b>Sample comparison only</b>These example prices are not live. Confirm the exact brand, strength, pack size, price, and availability with the pharmacy.</div></div>${retailers.map(([shop, price]) => `<div class="price-row"><div><div class="item-title">${safeText(shop)}</div><div class="item-detail">${safeText(name)} · sample pack</div></div><span class="price-tag">${price} · DEMO</span></div>`).join("")}`;
+    }
+
+    function editReminder(index) {
+      const medicine = state.medicines[index];
+      if (!medicine) return;
+      showDialog("Edit reminder", `<div class="fineprint">Only change the schedule to match instructions confirmed by your clinician.</div><div class="field"><label>Medicine and dose</label><input class="input" id="editMedLabel" value="${safeText(medicine.name)} · ${safeText(medicine.dose)}" disabled></div><div class="field"><label for="editMedTime">Reminder time</label><input class="input" id="editMedTime" type="time" value="${safeText(medicine.time)}"></div><div class="field"><label for="editSound">Alarm sound</label><select class="select" id="editSound"><option>Gentle chime</option><option>Soft bell</option><option>None</option></select></div><div class="field"><label for="editSnooze">Snooze minutes</label><select class="select" id="editSnooze"><option>5</option><option>10</option><option>15</option></select></div>`, `<button class="secondary" id="removeMed">Remove</button><button class="secondary" id="cancelEdit">Cancel</button><button class="primary" id="saveEdit">Save changes</button>`);
+      $("editSound").value = medicine.sound || "Gentle chime";
+      $("editSnooze").value = String(medicine.snooze || 5);
+      $("cancelEdit").onclick = closeDialog;
+      $("removeMed").onclick = () => { state.medicines.splice(index, 1); saveState(); closeDialog(); renderPage(); showToast("Reminder removed."); };
+      $("saveEdit").onclick = () => {
+        medicine.time = $("editMedTime").value;
+        medicine.sound = $("editSound").value;
+        medicine.snooze = Number($("editSnooze").value);
+        saveState(); closeDialog(); renderPage(); showToast("Reminder updated.");
+      };
+    }
+
+    function showReminderAlert(index) {
+      const medicine = state.medicines[index];
+      if (!medicine) return;
+      $("alertOverlay").innerHTML = `<div class="alert-card"><div class="alert-icon">◷</div><h2>Medicine reminder</h2><p><b>${safeText(medicine.name)}</b> · ${safeText(medicine.dose)}<br>${safeText(medicine.time)} · Confirmed schedule</p><div class="alert-actions"><button class="secondary" id="snoozeAlert">Snooze ${safeText(medicine.snooze || 5)} min</button><button class="primary" id="doneAlert">Done</button></div></div>`;
+      $("alertOverlay").classList.remove("hidden");
+      if (navigator.vibrate) navigator.vibrate(180);
+      $("snoozeAlert").onclick = () => { navigator.vibrate?.(0); $("alertOverlay").classList.add("hidden"); showToast(`Snoozed for ${medicine.snooze || 5} minutes in this demo.`); };
+      $("doneAlert").onclick = () => { navigator.vibrate?.(0); $("alertOverlay").classList.add("hidden"); showToast("Reminder marked done in this demo."); };
+    }
+
+    function showDialog(title, content, actions) {
+      $("dialogOverlay").innerHTML = `<div class="dialog"><h2>${title}</h2><p>${content}</p><div class="dialog-actions">${actions}</div></div>`;
+      $("dialogOverlay").classList.remove("hidden");
+    }
+
+    function closeDialog() { $("dialogOverlay").classList.add("hidden"); }
+
+    function saveProfile(event) {
+      event.preventDefault();
+      state.profile = { name: $("editName").value.trim(), age: $("editAge").value, email: $("editEmail").value.trim(), phone: $("editPhone").value.trim() };
+      saveState();
+      $("profileInitial").textContent = state.profile.name.slice(0, 1).toUpperCase();
+      showToast("Demo profile saved.");
+    }
+
+    function clearDemo() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { ...blankState };
+      $("appScreen").classList.add("hidden");
+      $("loginScreen").classList.remove("hidden");
+      showToast("Demo data cleared from this browser.");
+    }
+
+    function toggleDictation(button, target) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) { showToast("Voice input is unavailable here. You can type instead."); return; }
+      if (!speechRecognition) {
+        speechRecognition = new SpeechRecognition();
+        speechRecognition.continuous = true;
+        speechRecognition.interimResults = true;
+        speechRecognition.onresult = (event) => {
+          const transcript = Array.from(event.results).map((result) => result[0].transcript).join(" ");
+          if (activeSpeechTarget) activeSpeechTarget.value = `${speechBaseText} ${transcript}`.trim();
+        };
+        speechRecognition.onerror = () => showToast("Microphone access was unavailable. Check browser permissions.");
+        speechRecognition.onend = () => {
+          isRecording = false;
+          if (activeSpeechButton) {
+            activeSpeechButton.classList.remove("recording");
+            activeSpeechButton.querySelector("span:last-child").textContent = activeSpeechButton.id === "symptomMic" ? "Tap to speak" : "Speak medicine name";
+          }
+        };
+      }
+      if (!isRecording) {
+        activeSpeechButton = button;
+        activeSpeechTarget = target;
+        speechBaseText = target.value.trim();
+        speechRecognition.lang = $("languageSelect").value;
+        try { speechRecognition.start(); isRecording = true; button.classList.add("recording"); button.querySelector("span:last-child").textContent = "Stop speaking"; }
+        catch { showToast("Allow microphone access, then try again."); }
+      } else speechRecognition.stop();
+    }
+
+    $("loginForm").onsubmit = (event) => {
+      event.preventDefault();
+      state.profile = { name: $("profileName").value.trim(), age: $("profileAge").value, email: $("profileEmail").value.trim(), phone: $("profilePhone").value.trim() };
+      saveState();
+      showApp();
+    };
+    $("openMenu").onclick = openMenu;
+    $("closeMenu").onclick = closeMenu;
+    $("menuBackdrop").onclick = closeMenu;
+    document.querySelectorAll(".menu-nav button, .menu-profile").forEach((button) => button.onclick = () => navigate(button.dataset.page));
+    $("languageSelect").onchange = () => showToast("Language set for app speech input. Translation is not connected in this demo.");
+    $("dialogOverlay").onclick = (event) => { if (event.target === $("dialogOverlay")) closeDialog(); };
+
+    if (state.profile) showApp();
+  </script>
+</body>
+</html>

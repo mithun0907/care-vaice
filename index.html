@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f7f4">
+  <meta name="theme-color" content="#101311">
   <title>Care vAIce — care in your words</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -229,13 +229,134 @@
       .voice-copy h3 { font-size: 16px; }
       .voice-orb { width: 60px; height: 60px; }
     }
+    /* Dark, minimal chat direction */
+    :root {
+      color-scheme: dark;
+      --ink: #e8eee9;
+      --muted: #9aa7a0;
+      --green: #a5e4b7;
+      --green-dark: #bdf1cb;
+      --mint: #25352c;
+      --paper: #171b19;
+      --bg: #101311;
+      --line: #2b332e;
+      --amber: #382f1d;
+      --red: #f0a39a;
+      --shadow: 0 18px 60px #0000002b;
+    }
+    body { background: radial-gradient(ellipse at 50% -15%, #1d2a22 0, #111512 58%); color: var(--ink); }
+    .login-wrap { background: #101311; }
+    .login-shell { background: #171b19; border: 1px solid #29312c; box-shadow: 0 32px 100px #0006; }
+    .login-story { background: #141a16; border-right: 1px solid #29312c; }
+    .login-story::after { border-color: #b2e6c21a; box-shadow: 0 0 0 32px #b2e6c208, 0 0 0 70px #b2e6c205; }
+    .login-story .brandmark { color: #132018; background: var(--green); }
+    .story-kicker, .story-foot { color: #9bcaab; }
+    .story-point span { color: #16231a; background: #a5e4b7; }
+    .story-main p, .story-point { color: #c3cec6; }
+    .login-card { color: var(--ink); }
+    .login-card .input, .input, .select, .textarea { color: var(--ink); background: #111512; border-color: #303a33; }
+    .input::placeholder, .textarea::placeholder { color: #76847b; }
+    .primary { color: #112017; background: var(--green); }
+    .primary:hover { color: #112017; background: var(--green-dark); }
+    .secondary, .icon-button { color: var(--ink); background: #191f1b; border-color: #303a33; }
+    .secondary:hover, .icon-button:hover { color: var(--green); background: #202923; }
+    .app-shell { max-width: 1280px; padding: 20px 36px 38px; }
+    .topbar { padding: 0 4px 16px; margin-bottom: 34px; background: transparent; border: 0; border-bottom: 1px solid #29312c; border-radius: 0; }
+    .topbar .brandmark { color: #112017; background: var(--green); }
+    .lang-control { color: var(--ink); background: #171c19; border-color: #303a33; }
+    .lang-control .select { color: var(--ink); }
+    .profile-bubble { color: #c2e9ce; background: #25382d; border-color: #171b19; box-shadow: 0 0 0 1px #3b5142; }
+    .page-title h1 { color: #f0f4f1; }
+    .page-title p, .muted { color: var(--muted); }
+    .eyebrow { color: #a5e4b7; }
+    .card { color: var(--ink); background: #171b19; border-color: #29312c; box-shadow: 0 16px 55px #0000001c; }
+    .card-head { border-color: #29312c; }
+    .card-head p, .section > p, .item-detail { color: var(--muted); }
+    .chip, .time-pill { color: #b7ebc4; background: #25372c; }
+    .textarea:focus, .input:focus, .select:focus { border-color: #6ca77d; box-shadow: 0 0 0 3px #a5e4b714; }
+    .notice { color: #e2c98c; background: #282318; border-color: #4a3b20; }
+    .draft, .panel { color: var(--ink); background: #1a211c; border-color: #365140; }
+    .draft p, .panel p { color: #c2d1c6; }
+    .empty-state { color: var(--muted); background: #141815; border-color: #303a33; }
+    .reminder-row, .price-row, .history-row { border-color: #29312c; }
+    .side-menu { color: var(--ink); background: #151a17; box-shadow: 16px 0 50px #0008; }
+    .menu-nav button, .menu-profile { color: #dce5de; }
+    .menu-nav button.active, .menu-nav button:hover, .menu-profile:hover { color: #b6eac3; background: #223128; }
+    .menu-profile { border-color: #2c362f; }
+    .menu-backdrop { background: #050806b3; }
+    .dialog, .alert-card { color: var(--ink); background: #181e1a; border: 1px solid #303a33; }
+    .dialog > p, .alert-card p { color: #b2beb6; }
+    .price-tag { color: #e7d39c; background: #342d1d; }
+    .toast { color: #112017; background: #b8eac5; }
+    .loading { color: var(--ink); background: #1a211c; border-color: #344338; }
+    .page-footer { color: #78857d; }
+    .chat-layout { max-width: 850px; margin: 0 auto; }
+    .chat-title { margin: 0 auto 22px; max-width: 820px; }
+    .chat-title h1 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -1.7px; }
+    .chat-panel { min-height: min(590px, calc(100vh - 260px)); display: flex; flex-direction: column; padding: 24px; background: #151a17; border: 1px solid #29332d; border-radius: 24px; box-shadow: 0 18px 70px #0002; }
+    .chat-thread { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 12px 4px 22px; }
+    .assistant-row, .user-row { display: flex; align-items: flex-start; gap: 12px; max-width: 90%; }
+    .assistant-row { align-self: flex-start; }
+    .user-row { align-self: flex-end; flex-direction: row-reverse; }
+    .assistant-mark { flex: 0 0 34px; display: grid; place-items: center; width: 34px; height: 34px; color: #112017; background: var(--green); border-radius: 12px; font-size: 16px; }
+    .chat-bubble { padding: 12px 15px; color: #d8e2db; background: #1b221e; border: 1px solid #2b352e; border-radius: 4px 16px 16px 16px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+    .user-row .chat-bubble { color: #e4efe7; background: #26372c; border-color: #354b3b; border-radius: 16px 4px 16px 16px; }
+    .chat-bubble small { display: block; margin-top: 7px; color: #91a096; font-size: 10px; }
+    .chat-suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 20px 46px; }
+    .suggestion { padding: 9px 12px; color: #b8c6bd; background: transparent; border: 1px solid #344038; border-radius: 999px; font-size: 11px; transition: .16s; }
+    .suggestion:hover { color: #c6efd0; background: #1c2820; border-color: #56745e; }
+    .chat-composer { padding: 11px 12px 10px; background: #101512; border: 1px solid #354138; border-radius: 18px; box-shadow: 0 8px 30px #0003; }
+    .chat-composer textarea { display: block; width: 100%; min-height: 58px; max-height: 180px; padding: 8px 8px 4px; color: #edf2ee; background: transparent; border: 0; box-shadow: none; resize: vertical; font-size: 14px; }
+    .chat-composer textarea:focus { border: 0; box-shadow: none; }
+    .composer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 3px 0; }
+    .composer-tools, .composer-actions { display: flex; align-items: center; gap: 8px; }
+    .composer-icon { display: grid; place-items: center; width: 34px; height: 34px; color: #b8c5bc; background: #1b221e; border: 1px solid #303b33; border-radius: 11px; font-size: 17px; }
+    .composer-icon:hover { color: var(--green); border-color: #56745e; }
+    .chat-language { max-width: 115px; padding: 7px 9px; color: #aebbb2; background: #171d19; border: 1px solid #2d3730; border-radius: 10px; font-size: 11px; }
+    .mic-button { display: flex; color: #c2e8cc; background: #213027; border-color: #405a47; }
+    .mic-button:hover { border-color: #6a9172; }
+    .mic-button.recording { color: #ffc3bb; background: #38221f; border-color: #77463f; }
+    .upload-button { color: #c2e8cc; background: #213027; border-color: #405a47; cursor: pointer; }
+    .upload-button:hover { border-color: #6a9172; }
+    .chat-language:focus-visible, .composer-icon:focus-visible, .chat-mic:focus-visible, .send-button:focus-visible, .suggestion:focus-visible, .mic-button:focus-visible, .upload-button:focus-visible { outline: 2px solid #a5e4b7; outline-offset: 2px; }
+    .chat-mic { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; color: #112017; background: var(--green); border: 0; border-radius: 11px; font-size: 11px; font-weight: 800; }
+    .chat-mic .mic-svg { width: 16px; height: 16px; }
+    .chat-mic.recording { color: white; background: #a84d43; }
+    .send-button { width: 36px; height: 36px; color: #101512; background: #d5ded8; border: 0; border-radius: 11px; font-size: 19px; font-weight: 800; }
+    .send-button:hover { background: white; }
+    .chat-disclaimer { margin: 11px 0 0; color: #728078; text-align: center; font-size: 10px; }
+    .review-card { margin-top: 14px; padding: 16px; background: #18231b; border: 1px solid #3b5a43; border-radius: 16px; }
+    .review-card .primary { margin-top: 12px; }
+    .rx-upload { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px; background: #141a16; border: 1px dashed #405146; border-radius: 15px; }
+    .rx-upload strong { display: block; margin-bottom: 4px; font-size: 13px; }
+    .rx-upload p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .rx-upload .upload-button { flex: 0 0 auto; color: #c2e8cc; background: #213027; border-color: #405a47; }
+    .price-row .item-title { color: #e7eee9; }
+    @media (max-width: 820px) {
+      .app-shell { padding: 14px 18px 32px; }
+      .chat-panel { min-height: calc(100vh - 245px); padding: 16px; }
+      .chat-title { margin-bottom: 16px; }
+    }
+    @media (max-width: 520px) {
+      .topbar { margin-bottom: 24px; }
+      .chat-panel { min-height: calc(100vh - 225px); padding: 12px; border-radius: 19px; }
+      .chat-thread { padding: 8px 1px 16px; }
+      .assistant-row, .user-row { max-width: 100%; }
+      .chat-suggestions { margin-left: 0; }
+      .composer-bottom { align-items: flex-end; }
+      .composer-tools { gap: 5px; }
+      .chat-language { width: 82px; }
+      .chat-mic { width: 38px; justify-content: center; padding: 0; font-size: 0; }
+      .chat-mic .mic-svg { width: 18px; height: 18px; }
+      .chat-actions { gap: 5px; }
+    }
   </style>
 </head>
 <body>
   <section class="screen login-wrap" id="loginScreen">
     <div class="login-shell">
       <aside class="login-story">
-        <div class="brand"><span class="brandmark" aria-hidden="true">♥</span><span>Care vAIce</span></div>
+        <div class="brand"><span class="brandmark" aria-hidden="true">✳</span><span>Care vAIce</span></div>
         <div class="story-main">
           <div class="story-kicker">CARE, IN YOUR WORDS</div>
           <h2>Good care starts with being heard.</h2>
@@ -266,23 +387,24 @@
   <section class="screen hidden" id="appScreen">
     <aside class="side-menu" id="sideMenu" aria-label="Main navigation">
       <div class="menu-top">
-        <div class="brand"><span class="brandmark" aria-hidden="true">♥</span><span>Care vAIce</span></div>
+        <div class="brand"><span class="brandmark" aria-hidden="true">✳</span><span>Care vAIce</span></div>
         <button class="icon-button" id="closeMenu" aria-label="Close menu">×</button>
       </div>
       <nav class="menu-nav">
-        <button data-page="home" class="active">⌂ &nbsp; Home</button>
-        <button data-page="history">◷ &nbsp; History</button>
+        <button data-page="home" class="active">⌂ &nbsp; Care chat</button>
+        <button data-page="prescriptions">▤ &nbsp; Prescriptions</button>
+        <button data-page="reminders">◷ &nbsp; Reminders</button>
         <button data-page="prices">⌕ &nbsp; Price comparison</button>
-        <button data-page="reminders">♧ &nbsp; Reminders</button>
+        <button data-page="history">↺ &nbsp; History</button>
       </nav>
       <button class="menu-profile" data-page="profile">♙ &nbsp; Profile & demo details</button>
     </aside>
     <div class="menu-backdrop hidden" id="menuBackdrop"></div>
     <div class="app-shell">
       <header class="topbar">
-        <div class="brand"><button class="icon-button" id="openMenu" aria-label="Open menu">☰</button><span class="brandmark" aria-hidden="true">♥</span><span>Care vAIce</span></div>
+        <div class="brand"><button class="icon-button" id="openMenu" aria-label="Open menu">☰</button><span class="brandmark" aria-hidden="true">✳</span><span>Care vAIce</span></div>
         <div class="top-actions">
-          <div class="lang-control" title="Choose app and speech language"><span aria-hidden="true">⌕</span><select class="select" id="languageSelect" aria-label="Language"><option value="en-IN">EN</option><option value="hi-IN">हिंदी</option><option value="ta-IN">தமிழ்</option><option value="bn-IN">বাংলা</option></select></div>
+          <div class="lang-control" title="Choose voice input language"><span aria-hidden="true">⌕</span><select class="select" id="languageSelect" aria-label="Voice input language"><option value="en-IN">EN</option><option value="hi-IN">हिंदी</option><option value="ta-IN">தமிழ்</option><option value="bn-IN">বাংলা</option></select></div>
           <div class="profile-bubble" id="profileInitial">D</div>
         </div>
       </header>
@@ -368,32 +490,63 @@
     function renderPage() {
       if (!state.profile) { $("loginScreen").classList.remove("hidden"); $("appScreen").classList.add("hidden"); return; }
       const content = $("pageContent");
-      const pages = { home: homePage, history: historyPage, prices: pricesPage, reminders: remindersPage, profile: profilePage };
+      const pages = { home: homePage, prescriptions: prescriptionsPage, history: historyPage, prices: pricesPage, reminders: remindersPage, profile: profilePage };
       content.innerHTML = (pages[state.activePage] || homePage)();
       document.querySelectorAll(".menu-nav button").forEach((button) => button.classList.toggle("active", button.dataset.page === state.activePage));
       bindPageActions();
     }
 
     function homePage() {
-      const noteCard = card("Your visit note", "Capture what you want your health worker to know.", `
-        <div class="voice-stage">
-          <div class="voice-copy"><div class="voice-kicker">VOICE NOTE</div><h3>Speak in your own words</h3><p>Your words will appear in the note below as you talk.</p></div>
-          <button class="voice-trigger" id="symptomMic" aria-label="Start speaking"><span class="voice-orb"><svg class="mic-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="voice-label">Tap to speak</span></button>
-        </div>
-        <div class="field-label"><span>Your symptom note</span><span class="muted">Speak or type</span></div>
-        <textarea class="textarea" id="symptomInput" placeholder="Tell us what you want to discuss with your health worker…"></textarea>
-        <div class="toolbar"><div class="toolbar-group"><button class="upload-button" id="symptomPlus" aria-label="Add prescription">＋ Attach prescription</button></div><span class="muted">You can edit your words anytime</span></div>
-        <div class="field"><label for="noteLanguage">Language for your note</label><select class="select" id="noteLanguage"><option value="English">English</option><option value="Hindi">Hindi</option><option value="Tamil">Tamil</option><option value="Bengali">Bengali</option></select></div>
-        <button class="primary full" id="prepareNote">Review my note →</button>
-        <div id="noteReview"></div>
-        <div class="section"><h3>Prescription photo</h3><p>Choose a photo to attach to your visit note. This demo cannot read handwriting; confirm all details with a clinician or pharmacist.</p><label class="upload-button"><span>＋</span><span id="prescriptionLabel">Upload prescription</span><input id="prescriptionUpload" type="file" accept="image/*" capture="environment"></label></div>` , "01 · SYMPTOMS");
-      const medCard = card("Clinician-confirmed instructions", "Add details exactly as your doctor or pharmacist explained them.", `
-        <div class="notice"><span>✳</span><div><b>Check before saving</b>Care vAIce will not guess unclear medicine names, doses, or timings.</div></div>
-        <div class="section"><div class="field"><label for="clinicianText">Spoken or written clinician instruction</label><textarea class="textarea" id="clinicianText" style="min-height:80px" placeholder="Enter the instruction you were given"></textarea></div>
-        <div class="form-grid"><input class="input wide" id="medicineName" placeholder="Medicine name (confirmed)"><input class="input" id="medicineDose" placeholder="Dose (confirmed)"><input class="input" id="medicineWhen" placeholder="Timing / after food"><label class="field wide"><span>Reminder time</span><input class="input" id="medicineTime" type="time" value="20:00"></label></div>
-        <label class="confirm"><input id="medicineConfirm" type="checkbox"><span>I checked this information against instructions from my doctor or pharmacist.</span></label>
-        <button class="primary full" id="saveMedicine">Review reminder →</button></div>` , "02 · MEDICINES");
-      return `${heading("Your visit companion", "Start with what you’re feeling.", "Speak your concern, review your note, and keep confirmed instructions close.")}<div class="grid">${noteCard}<div class="stack">${medCard}${card("Your next reminders", "Medicine schedules you have confirmed", reminderPreview(), "LOCAL")}</div></div>`;
+      const recent = state.notes.slice(-3).map((note) => `<div class="user-row"><div class="chat-bubble">${safeText(note.text)}<small>Saved note · ${safeText(note.date)}</small></div></div>`).join("");
+      return `${heading("Care vAIce", `Hi${state.profile?.name ? `, ${safeText(state.profile.name.split(" ")[0])}` : ""}.`, "Tell me what you’d like help preparing for your health worker.")}
+        <div class="chat-layout">
+          <section class="chat-panel" aria-label="Care conversation">
+            <div class="chat-thread">
+              <div class="assistant-row"><div class="assistant-mark">✳</div><div class="chat-bubble">I can help you organize what you want to discuss and keep track of instructions your doctor confirmed.<br><small>I don’t diagnose or choose medicines.</small></div></div>
+              ${recent}
+            </div>
+            <div class="chat-suggestions">
+              <button class="suggestion" data-prompt="Help me prepare a note about my symptoms">Prepare a symptom note</button>
+              <button class="suggestion" data-go="prescriptions">Organize prescription details</button>
+              <button class="suggestion" data-go="reminders">Review medicine reminders</button>
+            </div>
+            <div class="chat-composer">
+              <textarea id="symptomInput" aria-label="Message Care vAIce" placeholder="Type what you’d like to tell your health worker…"></textarea>
+              <div class="composer-bottom">
+                <div class="composer-tools">
+                  <button class="composer-icon" id="symptomPlus" aria-label="Attach a prescription" title="Attach prescription">＋</button>
+                  <select class="chat-language" id="noteLanguage" aria-label="Preferred language"><option value="English">Lang: EN</option><option value="Hindi">Lang: हिंदी</option><option value="Tamil">Lang: தமிழ்</option><option value="Bengali">Lang: বাংলা</option></select>
+                </div>
+                <div class="composer-actions">
+                  <button class="chat-mic" id="symptomMic" aria-label="Tap to speak"><svg class="mic-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Speak</span></button>
+                  <button class="send-button" id="prepareNote" aria-label="Review note" title="Review note">↑</button>
+                </div>
+              </div>
+            </div>
+            <div id="noteReview"></div>
+            <p class="chat-disclaimer">Review every note yourself. Care vAIce does not diagnose or prescribe.</p>
+          </section>
+          <input id="prescriptionUpload" class="hidden" type="file" accept="image/*" capture="environment">
+        </div>`;
+    }
+
+    function prescriptionsPage() {
+      const medicines = state.medicines.length ? state.medicines.map((medicine) => `<div class="reminder-row"><div><div class="item-title">${safeText(medicine.name)} · ${safeText(medicine.dose)}</div><div class="item-detail">${safeText(medicine.when || "As confirmed by your clinician")}</div></div><span class="time-pill">${safeText(medicine.time)}</span></div>`).join("") : `<div class="empty-state">Confirmed medicine details you save will appear here.</div>`;
+      return `${heading("Care plan", "Prescriptions", "Organize only details confirmed by your doctor or pharmacist.")}
+        <div class="grid">
+          <div class="stack">
+            ${card("Add clinician instructions", "Dictate or enter the information you were given.", `
+              <div class="notice"><span>✳</span><div><b>Keep the original instructions close</b>If a name, dose, or timing is unclear, check with your doctor or pharmacist. This demo will not guess.</div></div>
+              <div class="section"><div class="field"><label for="clinicianText">Doctor or pharmacist’s instructions</label><textarea class="textarea" id="clinicianText" style="min-height:110px" placeholder="Example: take the confirmed medicine at night, after food"></textarea></div>
+                <button class="mic-button" id="clinicianMic"><span class="mic-symbol">🎙</span><span>Dictate instructions</span></button>
+                <div class="form-grid" style="margin-top:15px"><input class="input wide" id="medicineName" placeholder="Medicine name (confirmed)"><input class="input" id="medicineDose" placeholder="Dose (confirmed)"><input class="input" id="medicineWhen" placeholder="Timing / after food"><label class="field wide"><span>Reminder time</span><input class="input" id="medicineTime" type="time" value="20:00"></label></div>
+                <label class="confirm"><input id="medicineConfirm" type="checkbox"><span>I checked these details against instructions from my doctor or pharmacist.</span></label>
+                <button class="primary full" id="saveMedicine">Review and set reminder →</button>
+              </div>`, "CONFIRM FIRST")}
+            ${card("Prescription photo", "Upload a photo to keep it with your care notes.", `<div class="rx-upload"><div><strong id="prescriptionLabel">No photo selected</strong><p>This demo does not read handwriting. Confirm each medicine detail with your clinician or pharmacist.</p></div><label class="upload-button"><span>＋ Choose photo</span><input id="prescriptionPageUpload" type="file" accept="image/*" capture="environment"></label></div>`, "PHOTO")}
+          </div>
+          <div>${card("Your confirmed list", "Reminder plans saved on this device.", medicines, "LOCAL")}</div>
+        </div>`;
     }
 
     function reminderPreview() {
@@ -408,14 +561,14 @@
 
     function pricesPage() {
       return `${heading("Medicine costs", "Price comparison", "Compare clearly labeled sample prices; verify with each pharmacy.")}${card("Look up a medicine", "Search by name or attach a prescription image.", `
-        <div class="toolbar"><div class="toolbar-group"><button class="mic-button" id="priceMic"><span class="mic-symbol">🎙</span><span>Speak medicine name</span></button><button class="upload-button" id="pricePlus">＋</button></div><label class="upload-button"><span>Upload photo</span><input id="priceUpload" type="file" accept="image/*" capture="environment"></label></div>
+        <div class="toolbar"><div class="toolbar-group"><button class="mic-button" id="priceMic"><span class="mic-symbol">🎙</span><span>Speak medicine name</span></button><button class="upload-button" id="pricePlus" aria-label="Attach prescription photo">＋</button><input id="priceUpload" class="hidden" type="file" accept="image/*" capture="environment"><label class="upload-button" for="priceUpload">Upload photo</label></div></div>
         <div class="form-grid"><input class="input wide" id="priceMedicine" placeholder="Enter medicine name"><button class="primary wide" id="comparePrices">Show sample comparison</button></div>
         <div class="section" id="priceResults"><div class="empty-state">Enter a medicine to view sample comparison results.</div></div>`, "DEMO DATA")}`;
     }
 
     function remindersPage() {
-      const list = state.medicines.length ? state.medicines.map((medicine, index) => `<div class="reminder-row"><div><div class="item-title">${safeText(medicine.name)} (${safeText(medicine.dose)})</div><div class="item-detail">${safeText(medicine.when || "As confirmed by your clinician")}</div><div class="item-detail">Alarm: ${safeText(medicine.sound || "Gentle chime")} · Snooze: ${safeText(medicine.snooze || 5)} min</div></div><div class="toolbar-group"><span class="time-pill">${safeText(medicine.time)}</span><button class="secondary" data-edit="${index}">Edit</button><button class="secondary" data-alert="${index}" title="Preview alert">◷</button></div></div>`).join("") : `<div class="empty-state">No reminders saved. Add a confirmed instruction on Home.</div>`;
-      return `${heading("Your schedule", "Reminders", "Edit timing and sounds for confirmed instructions.")}${card("Medicine reminders", "You can change or remove a reminder at any time.", `${list}<div class="section"><button class="primary" data-go="home">＋ Add a reminder</button></div>`, "LOCAL")}`;
+      const list = state.medicines.length ? state.medicines.map((medicine, index) => `<div class="reminder-row"><div><div class="item-title">${safeText(medicine.name)} (${safeText(medicine.dose)})</div><div class="item-detail">${safeText(medicine.when || "As confirmed by your clinician")}</div><div class="item-detail">Alarm: ${safeText(medicine.sound || "Gentle chime")} · Snooze: ${safeText(medicine.snooze || 5)} min</div></div><div class="toolbar-group"><span class="time-pill">${safeText(medicine.time)}</span><button class="secondary" data-edit="${index}">Edit</button><button class="secondary" data-alert="${index}" title="Preview alert">◷</button></div></div>`).join("") : `<div class="empty-state">No reminders saved. Add a confirmed instruction in Prescriptions.</div>`;
+      return `${heading("Your schedule", "Reminders", "Edit timing and sounds for confirmed instructions.")}${card("Medicine reminders", "You can change or remove a reminder at any time.", `${list}<div class="section"><button class="primary" data-go="prescriptions">＋ Add a reminder</button></div>`, "LOCAL")}`;
     }
 
     function profilePage() {
@@ -433,14 +586,24 @@
       if (plus) plus.onclick = () => $("prescriptionUpload").click();
       const photo = $("prescriptionUpload");
       if (photo) photo.onchange = () => handlePrescriptionUpload(photo);
+      const prescriptionPagePhoto = $("prescriptionPageUpload");
+      if (prescriptionPagePhoto) prescriptionPagePhoto.onchange = () => handlePrescriptionUpload(prescriptionPagePhoto);
+      const pricePlus = $("pricePlus");
+      if (pricePlus) pricePlus.onclick = () => $("priceUpload").click();
       const saveMedicineButton = $("saveMedicine");
       if (saveMedicineButton) saveMedicineButton.onclick = reviewMedicine;
+      const clinicianMic = $("clinicianMic");
+      if (clinicianMic) clinicianMic.onclick = () => toggleDictation(clinicianMic, $("clinicianText"));
       const compare = $("comparePrices");
       if (compare) compare.onclick = showPriceResults;
       const priceMic = $("priceMic");
       if (priceMic) priceMic.onclick = () => toggleDictation(priceMic, $("priceMedicine"));
       const priceUpload = $("priceUpload");
       if (priceUpload) priceUpload.onchange = () => priceUpload.files[0] && showToast("Photo selected. Demo cannot read prescription text.");
+      document.querySelectorAll("[data-prompt]").forEach((button) => button.onclick = () => {
+        const input = $("symptomInput");
+        if (input) { input.value = button.dataset.prompt; input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+      });
       document.querySelectorAll("[data-edit]").forEach((button) => button.onclick = () => editReminder(Number(button.dataset.edit)));
       document.querySelectorAll("[data-alert]").forEach((button) => button.onclick = () => showReminderAlert(Number(button.dataset.alert)));
       const profileForm = $("profileForm");
@@ -457,7 +620,7 @@
       window.setTimeout(() => {
         setLoading(false);
         const language = $("noteLanguage").value;
-        $("noteReview").innerHTML = `<div class="draft"><h3>Review your note · ${safeText(language)}</h3><p>${safeText(pendingNote)}</p><div class="fineprint">This demo keeps your original wording. Translation and sending are not connected.</div><label class="confirm"><input type="checkbox" id="confirmNote"><span>I reviewed this note and want to save it to this device.</span></label><button class="primary full" id="saveNote">Save reviewed note</button></div>`;
+        $("noteReview").innerHTML = `<div class="draft"><h3>Review your note · Preferred: ${safeText(language)}</h3><p>${safeText(pendingNote)}</p><div class="fineprint">This demo keeps your original wording. Translation and sending are not connected.</div><label class="confirm"><input type="checkbox" id="confirmNote"><span>I reviewed this note and want to save it to this device.</span></label><button class="primary full" id="saveNote">Save reviewed note</button></div>`;
         $("saveNote").onclick = () => {
           if (!$("confirmNote").checked) { showToast("Please review and confirm the note first."); return; }
           state.notes.push({ text: pendingNote, language, date: new Date().toLocaleString() });
@@ -470,11 +633,12 @@
     function handlePrescriptionUpload(input) {
       const file = input.files[0];
       if (!file) return;
-      $("prescriptionLabel").textContent = file.name;
+      const label = $("prescriptionLabel");
+      if (label) label.textContent = file.name;
       setLoading(true, "Opening prescription photo…");
       window.setTimeout(() => {
         setLoading(false);
-        showDialog("Prescription photo selected", "This prototype does not extract medicine details from handwriting. Ask your doctor or pharmacist to confirm every name, dose, and timing, then enter those details on the Home screen.", `<button class="primary" id="photoOkay">Understood</button>`);
+        showDialog("Prescription photo selected", "This prototype does not extract medicine details from handwriting. Ask your doctor or pharmacist to confirm every name, dose, and timing, then enter those details in Prescriptions.", `<button class="primary" id="photoOkay">Understood</button>`);
         $("photoOkay").onclick = closeDialog;
       }, 450);
     }
@@ -570,7 +734,8 @@
           isRecording = false;
           if (activeSpeechButton) {
             activeSpeechButton.classList.remove("recording");
-            activeSpeechButton.querySelector("span:last-child").textContent = activeSpeechButton.id === "symptomMic" ? "Tap to speak" : "Speak medicine name";
+            const labels = { symptomMic: "Speak", clinicianMic: "Dictate instructions", priceMic: "Speak medicine name" };
+            activeSpeechButton.querySelector("span:last-child").textContent = labels[activeSpeechButton.id] || "Speak";
           }
         };
       }

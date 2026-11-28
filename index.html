@@ -94,6 +94,11 @@
     .reminder-time-button { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 7px 10px; color: #b7ebc4; background: #25372c; border: 1px solid #34463a; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
     .reminder-time-button:hover { background: #304536; border-color: #56745e; }
     .reminder-time-button:focus-visible { outline: 2px solid #a5e4b7; outline-offset: 2px; }
+    .time-input-wrap { position: relative; }
+    .time-input-wrap .input { padding-right: 52px; }
+    .time-picker-button { position: absolute; top: 50%; right: 7px; display: grid; place-items: center; width: 36px; height: 34px; padding: 0; color: #b7ebc4; background: #25372c; border: 1px solid #34463a; border-radius: 9px; font-size: 18px; line-height: 1; transform: translateY(-50%); }
+    .time-picker-button:hover { background: #304536; border-color: #56745e; }
+    .time-picker-button:focus-visible { outline: 2px solid #a5e4b7; outline-offset: 2px; }
     .empty-state { padding: 20px 14px; color: var(--muted); background: #fafcfa; border: 1px dashed #d4dfd8; border-radius: 12px; text-align: center; font-size: 12px; line-height: 1.5; }
     .menu-backdrop { position: fixed; inset: 0; z-index: 5; background: #112b251f; }
     .side-menu { position: fixed; z-index: 6; inset: 0 auto 0 0; display: flex; flex-direction: column; width: min(300px, 84vw); padding: 22px; background: white; box-shadow: 16px 0 40px #173b3518; transform: translateX(-105%); transition: transform .2s ease; }
@@ -546,7 +551,7 @@
               <div class="notice"><span>✳</span><div><b>Keep the original instructions close</b>If a name, dose, or timing is unclear, check with your doctor or pharmacist. This demo will not guess.</div></div>
               <div class="section"><div class="field"><label for="clinicianText">Doctor or pharmacist’s instructions</label><textarea class="textarea" id="clinicianText" style="min-height:110px" placeholder="Example: take the confirmed medicine at night, after food"></textarea></div>
                 <button class="mic-button" id="clinicianMic"><span class="mic-symbol">🎙</span><span>Dictate instructions</span></button>
-                <div class="form-grid" style="margin-top:15px"><input class="input wide" id="medicineName" placeholder="Medicine name (confirmed)"><input class="input" id="medicineDose" placeholder="Dose (confirmed)"><input class="input" id="medicineWhen" placeholder="Timing / after food"><label class="field wide"><span>Reminder time</span><input class="input" id="medicineTime" type="time" value="20:00"></label></div>
+                <div class="form-grid" style="margin-top:15px"><input class="input wide" id="medicineName" placeholder="Medicine name (confirmed)"><input class="input" id="medicineDose" placeholder="Dose (confirmed)"><input class="input" id="medicineWhen" placeholder="Timing / after food"><div class="field wide"><label for="medicineTime">Reminder time</label><div class="time-input-wrap"><input class="input" id="medicineTime" type="time" value="20:00"><button class="time-picker-button" id="openMedicineTime" type="button" aria-label="Choose reminder time" title="Choose reminder time">◷</button></div></div></div>
                 <label class="confirm"><input id="medicineConfirm" type="checkbox"><span>I checked these details against instructions from my doctor or pharmacist.</span></label>
                 <button class="primary full" id="saveMedicine">Review and set reminder →</button>
               </div>`, "CONFIRM FIRST")}
@@ -599,6 +604,8 @@
       if (pricePlus) pricePlus.onclick = () => $("priceUpload").click();
       const saveMedicineButton = $("saveMedicine");
       if (saveMedicineButton) saveMedicineButton.onclick = reviewMedicine;
+      const openMedicineTime = $("openMedicineTime");
+      if (openMedicineTime) openMedicineTime.onclick = () => openTimePicker("medicineTime");
       const clinicianMic = $("clinicianMic");
       if (clinicianMic) clinicianMic.onclick = () => toggleDictation(clinicianMic, $("clinicianText"));
       const compare = $("comparePrices");
@@ -681,6 +688,18 @@
       };
     }
 
+    function openTimePicker(inputId) {
+      const input = $(inputId);
+      if (!input) return;
+      try {
+        if (typeof input.showPicker === "function") input.showPicker();
+        else { input.focus(); input.click(); }
+      } catch {
+        input.focus();
+        input.click();
+      }
+    }
+
     function showPriceResults() {
       const name = $("priceMedicine").value.trim();
       if (!name) { showToast("Enter a medicine name to compare."); return; }
@@ -691,9 +710,10 @@
     function editReminder(index) {
       const medicine = state.medicines[index];
       if (!medicine) return;
-      showDialog("Edit reminder timing", `<div class="fineprint">Change the reminder time, sound, or snooze. Keep the medicine and dose aligned with instructions confirmed by your clinician.</div><div class="field"><label>Medicine and dose</label><input class="input" id="editMedLabel" value="${safeText(medicine.name)} · ${safeText(medicine.dose)}" disabled></div><div class="field"><label for="editMedTime">Reminder time</label><input class="input" id="editMedTime" type="time" value="${safeText(medicine.time)}" required></div><div class="field"><label for="editSound">Alarm sound</label><select class="select" id="editSound"><option>Gentle chime</option><option>Soft bell</option><option>None</option></select></div><div class="field"><label for="editSnooze">Snooze minutes</label><select class="select" id="editSnooze"><option>5</option><option>10</option><option>15</option></select></div>`, `<button class="secondary" id="removeMed">Remove</button><button class="secondary" id="cancelEdit">Cancel</button><button class="primary" id="saveEdit">Save changes</button>`);
+      showDialog("Edit reminder timing", `<div class="fineprint">Change the reminder time, sound, or snooze. Keep the medicine and dose aligned with instructions confirmed by your clinician.</div><div class="field"><label>Medicine and dose</label><input class="input" id="editMedLabel" value="${safeText(medicine.name)} · ${safeText(medicine.dose)}" disabled></div><div class="field"><label for="editMedTime">Reminder time</label><div class="time-input-wrap"><input class="input" id="editMedTime" type="time" value="${safeText(medicine.time)}" required><button class="time-picker-button" id="openEditMedTime" type="button" aria-label="Choose reminder time" title="Choose reminder time">◷</button></div></div><div class="field"><label for="editSound">Alarm sound</label><select class="select" id="editSound"><option>Gentle chime</option><option>Soft bell</option><option>None</option></select></div><div class="field"><label for="editSnooze">Snooze minutes</label><select class="select" id="editSnooze"><option>5</option><option>10</option><option>15</option></select></div>`, `<button class="secondary" id="removeMed">Remove</button><button class="secondary" id="cancelEdit">Cancel</button><button class="primary" id="saveEdit">Save changes</button>`);
       $("editSound").value = medicine.sound || "Gentle chime";
       $("editSnooze").value = String(medicine.snooze || 5);
+      $("openEditMedTime").onclick = () => openTimePicker("editMedTime");
       $("cancelEdit").onclick = closeDialog;
       $("removeMed").onclick = () => { state.medicines.splice(index, 1); saveState(); closeDialog(); renderPage(); showToast("Reminder removed."); };
       $("saveEdit").onclick = () => {

@@ -99,6 +99,10 @@
     .time-picker-button { position: absolute; top: 50%; right: 7px; display: grid; place-items: center; width: 36px; height: 34px; padding: 0; color: #b7ebc4; background: #25372c; border: 1px solid #34463a; border-radius: 9px; font-size: 18px; line-height: 1; transform: translateY(-50%); }
     .time-picker-button:hover { background: #304536; border-color: #56745e; }
     .time-picker-button:focus-visible { outline: 2px solid #a5e4b7; outline-offset: 2px; }
+    .time-picker-inline { position: relative; z-index: 2; margin-top: 9px; padding: 12px; background: #171c19; border: 1px solid #344338; border-radius: 12px; }
+    .time-picker-inline .field { min-width: 0; margin-bottom: 8px; }
+    .time-picker-inline .select { min-width: 0; padding: 9px 7px; }
+    .time-picker-inline .primary { width: 100%; }
     .empty-state { padding: 20px 14px; color: var(--muted); background: #fafcfa; border: 1px dashed #d4dfd8; border-radius: 12px; text-align: center; font-size: 12px; line-height: 1.5; }
     .menu-backdrop { position: fixed; inset: 0; z-index: 5; background: #112b251f; }
     .side-menu { position: fixed; z-index: 6; inset: 0 auto 0 0; display: flex; flex-direction: column; width: min(300px, 84vw); padding: 22px; background: white; box-shadow: 16px 0 40px #173b3518; transform: translateX(-105%); transition: transform .2s ease; }
@@ -112,6 +116,8 @@
     .dialog { width: min(100%, 460px); max-height: 90vh; overflow: auto; padding: 22px; background: white; border-radius: 18px; box-shadow: 0 24px 80px #091a1540; }
     .dialog h2 { margin: 0 0 8px; font: 700 19px Manrope, sans-serif; }
     .dialog > p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .dialog-content { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .time-picker-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
     .toast { position: fixed; z-index: 20; bottom: 20px; left: 50%; padding: 11px 16px; color: white; background: var(--ink); border-radius: 11px; font-size: 12px; opacity: 0; transform: translate(-50%, 12px); transition: .2s; pointer-events: none; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -293,7 +299,7 @@
     .menu-profile { border-color: #2c362f; }
     .menu-backdrop { background: #050806b3; }
     .dialog, .alert-card { color: var(--ink); background: #181e1a; border: 1px solid #303a33; }
-    .dialog > p, .alert-card p { color: #b2beb6; }
+    .dialog > p, .dialog-content, .alert-card p { color: #b2beb6; }
     .price-tag { color: #e7d39c; background: #342d1d; }
     .toast { color: #112017; background: #b8eac5; }
     .loading { color: var(--ink); background: #1a211c; border-color: #344338; }
@@ -551,7 +557,7 @@
               <div class="notice"><span>✳</span><div><b>Keep the original instructions close</b>If a name, dose, or timing is unclear, check with your doctor or pharmacist. This demo will not guess.</div></div>
               <div class="section"><div class="field"><label for="clinicianText">Doctor or pharmacist’s instructions</label><textarea class="textarea" id="clinicianText" style="min-height:110px" placeholder="Example: take the confirmed medicine at night, after food"></textarea></div>
                 <button class="mic-button" id="clinicianMic"><span class="mic-symbol">🎙</span><span>Dictate instructions</span></button>
-                <div class="form-grid" style="margin-top:15px"><input class="input wide" id="medicineName" placeholder="Medicine name (confirmed)"><input class="input" id="medicineDose" placeholder="Dose (confirmed)"><input class="input" id="medicineWhen" placeholder="Timing / after food"><div class="field wide"><label for="medicineTime">Reminder time</label><div class="time-input-wrap"><input class="input" id="medicineTime" type="time" value="20:00"><button class="time-picker-button" id="openMedicineTime" type="button" aria-label="Choose reminder time" title="Choose reminder time">◷</button></div></div></div>
+                <div class="form-grid" style="margin-top:15px"><input class="input wide" id="medicineName" placeholder="Medicine name (confirmed)"><input class="input" id="medicineDose" placeholder="Dose (confirmed)"><input class="input" id="medicineWhen" placeholder="Timing / after food"><div class="field wide"><label for="medicineTime">Reminder time</label><div class="time-input-wrap"><input class="input" id="medicineTime" type="time" value="20:00"><button class="time-picker-button" id="openMedicineTime" type="button" aria-label="Choose reminder time" title="Choose reminder time"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></button></div></div></div>
                 <label class="confirm"><input id="medicineConfirm" type="checkbox"><span>I checked these details against instructions from my doctor or pharmacist.</span></label>
                 <button class="primary full" id="saveMedicine">Review and set reminder →</button>
               </div>`, "CONFIRM FIRST")}
@@ -579,7 +585,7 @@
     }
 
     function remindersPage() {
-      const list = state.medicines.length ? state.medicines.map((medicine, index) => `<div class="reminder-row"><div><div class="item-title">${safeText(medicine.name)} (${safeText(medicine.dose)})</div><div class="item-detail">${safeText(medicine.when || "As confirmed by your clinician")}</div><div class="item-detail">Alarm: ${safeText(medicine.sound || "Gentle chime")} · Snooze: ${safeText(medicine.snooze || 5)} min</div></div><div class="toolbar-group"><button class="reminder-time-button" data-edit="${index}" aria-label="Edit reminder time, alarm, and snooze" title="Edit reminder time, alarm, and snooze"><span aria-hidden="true">◷</span><span>${safeText(medicine.time)}</span></button><button class="secondary" data-alert="${index}">Preview</button></div></div>`).join("") : `<div class="empty-state">No reminders saved. Add a confirmed instruction in Prescriptions.</div>`;
+      const list = state.medicines.length ? state.medicines.map((medicine, index) => `<div class="reminder-row"><div><div class="item-title">${safeText(medicine.name)} (${safeText(medicine.dose)})</div><div class="item-detail">${safeText(medicine.when || "As confirmed by your clinician")}</div><div class="item-detail">Alarm: ${safeText(medicine.sound || "Gentle chime")} · Snooze: ${safeText(medicine.snooze || 5)} min</div></div><div class="toolbar-group"><button class="reminder-time-button" data-edit="${index}" aria-label="Edit reminder time, alarm, and snooze" title="Edit reminder time, alarm, and snooze"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>${safeText(medicine.time)}</span></button><button class="secondary" data-alert="${index}">Preview</button></div></div>`).join("") : `<div class="empty-state">No reminders saved. Add a confirmed instruction in Prescriptions.</div>`;
       return `${heading("Your schedule", "Reminders", "Edit timing and sounds for confirmed instructions.")}${card("Medicine reminders", "You can change or remove a reminder at any time.", `${list}<div class="section"><button class="primary" data-go="prescriptions">＋ Add a reminder</button></div>`, "LOCAL")}`;
     }
 
@@ -691,13 +697,26 @@
     function openTimePicker(inputId) {
       const input = $(inputId);
       if (!input) return;
-      try {
-        if (typeof input.showPicker === "function") input.showPicker();
-        else { input.focus(); input.click(); }
-      } catch {
-        input.focus();
-        input.click();
-      }
+      const wrapper = input.closest(".time-input-wrap");
+      if (!wrapper) return;
+      const currentPicker = wrapper.querySelector(".time-picker-inline");
+      if (currentPicker) { currentPicker.remove(); return; }
+      const [hourValue, minuteValue] = (input.value || "20:00").split(":");
+      const hour24 = Number(hourValue);
+      const minute = Number(minuteValue);
+      const hourOptions = Array.from({ length: 12 }, (_, index) => `<option value="${index + 1}">${index + 1}</option>`).join("");
+      const minuteOptions = Array.from({ length: 60 }, (_, index) => `<option value="${String(index).padStart(2, "0")}">${String(index).padStart(2, "0")}</option>`).join("");
+      wrapper.insertAdjacentHTML("beforeend", `<div class="time-picker-inline"><div class="time-picker-grid"><div class="field"><label>Hour<select class="select" data-hour>${hourOptions}</select></label></div><div class="field"><label>Minute<select class="select" data-minute>${minuteOptions}</select></label></div><div class="field"><label>AM / PM<select class="select" data-period><option>AM</option><option>PM</option></select></label></div></div><button class="primary" type="button" data-set-time>Use this time</button></div>`);
+      const picker = wrapper.querySelector(".time-picker-inline");
+      picker.querySelector("[data-hour]").value = String(((hour24 + 11) % 12) + 1);
+      picker.querySelector("[data-minute]").value = String(minute).padStart(2, "0");
+      picker.querySelector("[data-period]").value = hour24 >= 12 ? "PM" : "AM";
+      picker.querySelector("[data-set-time]").onclick = () => {
+        let hour = Number(picker.querySelector("[data-hour]").value) % 12;
+        if (picker.querySelector("[data-period]").value === "PM") hour += 12;
+        input.value = `${String(hour).padStart(2, "0")}:${picker.querySelector("[data-minute]").value}`;
+        picker.remove();
+      };
     }
 
     function showPriceResults() {
@@ -710,7 +729,7 @@
     function editReminder(index) {
       const medicine = state.medicines[index];
       if (!medicine) return;
-      showDialog("Edit reminder timing", `<div class="fineprint">Change the reminder time, sound, or snooze. Keep the medicine and dose aligned with instructions confirmed by your clinician.</div><div class="field"><label>Medicine and dose</label><input class="input" id="editMedLabel" value="${safeText(medicine.name)} · ${safeText(medicine.dose)}" disabled></div><div class="field"><label for="editMedTime">Reminder time</label><div class="time-input-wrap"><input class="input" id="editMedTime" type="time" value="${safeText(medicine.time)}" required><button class="time-picker-button" id="openEditMedTime" type="button" aria-label="Choose reminder time" title="Choose reminder time">◷</button></div></div><div class="field"><label for="editSound">Alarm sound</label><select class="select" id="editSound"><option>Gentle chime</option><option>Soft bell</option><option>None</option></select></div><div class="field"><label for="editSnooze">Snooze minutes</label><select class="select" id="editSnooze"><option>5</option><option>10</option><option>15</option></select></div>`, `<button class="secondary" id="removeMed">Remove</button><button class="secondary" id="cancelEdit">Cancel</button><button class="primary" id="saveEdit">Save changes</button>`);
+      showDialog("Edit reminder timing", `<div class="fineprint">Change the reminder time, sound, or snooze. Keep the medicine and dose aligned with instructions confirmed by your clinician.</div><div class="field"><label for="editMedLabel">Medicine and dose</label><input class="input" id="editMedLabel" value="${safeText(medicine.name)} · ${safeText(medicine.dose)}" disabled></div><div class="field"><label for="editMedTime">Reminder time</label><div class="time-input-wrap"><input class="input" id="editMedTime" type="time" value="${safeText(medicine.time)}" required><button class="time-picker-button" id="openEditMedTime" type="button" aria-label="Choose reminder time" title="Choose reminder time"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></button></div></div><div class="field"><label for="editSound">Alarm sound</label><select class="select" id="editSound"><option>Gentle chime</option><option>Soft bell</option><option>None</option></select></div><div class="field"><label for="editSnooze">Snooze minutes</label><select class="select" id="editSnooze"><option>5</option><option>10</option><option>15</option></select></div>`, `<button class="secondary" id="removeMed">Remove</button><button class="secondary" id="cancelEdit">Cancel</button><button class="primary" id="saveEdit">Save changes</button>`);
       $("editSound").value = medicine.sound || "Gentle chime";
       $("editSnooze").value = String(medicine.snooze || 5);
       $("openEditMedTime").onclick = () => openTimePicker("editMedTime");
@@ -737,7 +756,7 @@
     }
 
     function showDialog(title, content, actions) {
-      $("dialogOverlay").innerHTML = `<div class="dialog"><h2>${title}</h2><p>${content}</p><div class="dialog-actions">${actions}</div></div>`;
+      $("dialogOverlay").innerHTML = `<div class="dialog"><h2>${title}</h2><div class="dialog-content">${content}</div><div class="dialog-actions">${actions}</div></div>`;
       $("dialogOverlay").classList.remove("hidden");
     }
 

@@ -429,6 +429,7 @@
     let activeSpeechTarget = null;
     let speechBaseText = "";
     let pendingNote = "";
+    let chatPrescriptionPhotoSelected = false;
 
     function loadState() {
       try { return { ...blankState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
@@ -498,12 +499,15 @@
 
     function homePage() {
       const recent = state.notes.slice(-3).map((note) => `<div class="user-row"><div class="chat-bubble">${safeText(note.text)}<small>Saved note · ${safeText(note.date)}</small></div></div>`).join("");
+      const prescriptionReply = chatPrescriptionPhotoSelected ? `<div class="user-row"><div class="chat-bubble">Prescription photo selected</div></div>
+        <div class="assistant-row"><div class="assistant-mark" aria-hidden="true">✳</div><div class="chat-bubble">I see you selected a prescription photo. This demo can’t read the image or handwriting. Please confirm the medicine name, dose, and timing with your doctor or pharmacist. You can add those confirmed details under Prescriptions.<br><button class="secondary" data-go="prescriptions" style="margin-top:12px">Open Prescriptions</button></div></div>` : "";
       return `${heading("Care vAIce", `Hi${state.profile?.name ? `, ${safeText(state.profile.name.split(" ")[0])}` : ""}.`, "Tell me what you’d like help preparing for your health worker.")}
         <div class="chat-layout">
           <section class="chat-panel" aria-label="Care conversation">
-            <div class="chat-thread">
+            <div class="chat-thread" id="chatThread" role="log" aria-live="polite" aria-relevant="additions">
               <div class="assistant-row"><div class="assistant-mark">✳</div><div class="chat-bubble">I can help you organize what you want to discuss and keep track of instructions your doctor confirmed.<br><small>I don’t diagnose or choose medicines.</small></div></div>
               ${recent}
+              ${prescriptionReply}
             </div>
             <div class="chat-suggestions">
               <button class="suggestion" data-prompt="Help me prepare a note about my symptoms">Prepare a symptom note</button>
@@ -633,6 +637,14 @@
     function handlePrescriptionUpload(input) {
       const file = input.files[0];
       if (!file) return;
+      input.value = "";
+      if (input.id === "prescriptionUpload") {
+        chatPrescriptionPhotoSelected = true;
+        renderPage();
+        const thread = $("chatThread");
+        if (thread) thread.lastElementChild?.scrollIntoView({ behavior: "smooth", block: "end" });
+        return;
+      }
       const label = $("prescriptionLabel");
       if (label) label.textContent = file.name;
       setLoading(true, "Opening prescription photo…");

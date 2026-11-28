@@ -625,10 +625,14 @@
         setLoading(false);
         const language = $("noteLanguage").value;
         $("noteReview").innerHTML = `<div class="draft"><h3>Review your note · Preferred: ${safeText(language)}</h3><p>${safeText(pendingNote)}</p><div class="fineprint">This demo keeps your original wording. Translation and sending are not connected.</div><label class="confirm"><input type="checkbox" id="confirmNote"><span>I reviewed this note and want to save it to this device.</span></label><button class="primary full" id="saveNote">Save reviewed note</button></div>`;
+        $("noteReview").scrollIntoView({ behavior: "smooth", block: "nearest" });
         $("saveNote").onclick = () => {
           if (!$("confirmNote").checked) { showToast("Please review and confirm the note first."); return; }
           state.notes.push({ text: pendingNote, language, date: new Date().toLocaleString() });
           saveState();
+          renderPage();
+          const thread = $("chatThread");
+          if (thread) thread.lastElementChild?.scrollIntoView({ behavior: "smooth", block: "end" });
           showToast("Reviewed note saved in History.");
         };
       }, 550);

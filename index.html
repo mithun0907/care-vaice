@@ -435,7 +435,8 @@
   <script>
     const $ = (id) => document.getElementById(id);
     const STORAGE_KEY = "carevoice-demo-v1";
-    const blankState = { profile: null, notes: [], medicines: [], activePage: "home" };
+    const blankState = { profile: null, notes: [], medicines: [], activePage: "home", language: "en-IN" };
+    const languageNames = { "en-IN": "English", "hi-IN": "Hindi", "ta-IN": "Tamil", "bn-IN": "Bengali" };
     let state = loadState();
     let speechRecognition = null;
     let isRecording = false;
@@ -452,6 +453,15 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function setLanguage(language) {
+      state.language = languageNames[language] ? language : "en-IN";
+      $("languageSelect").value = state.language;
+      const noteLanguage = $("noteLanguage");
+      if (noteLanguage) noteLanguage.value = state.language;
+      saveState();
+      showToast(`Mic language: ${languageNames[state.language]}. You can change it any time. Notes are not translated in this demo.`);
     }
 
     function safeText(value) {
@@ -507,6 +517,10 @@
       const content = $("pageContent");
       const pages = { home: homePage, prescriptions: prescriptionsPage, history: historyPage, prices: pricesPage, reminders: remindersPage, profile: profilePage };
       content.innerHTML = (pages[state.activePage] || homePage)();
+      state.language = languageNames[state.language] ? state.language : "en-IN";
+      $("languageSelect").value = state.language;
+      const noteLanguage = $("noteLanguage");
+      if (noteLanguage) noteLanguage.value = state.language;
       document.querySelectorAll(".menu-nav button").forEach((button) => button.classList.toggle("active", button.dataset.page === state.activePage));
       bindPageActions();
     }
@@ -533,7 +547,7 @@
               <div class="composer-bottom">
                 <div class="composer-tools">
                   <button class="composer-icon" id="symptomPlus" aria-label="Attach a prescription" title="Attach prescription">＋</button>
-                  <select class="chat-language" id="noteLanguage" aria-label="Preferred language"><option value="English">Lang: EN</option><option value="Hindi">Lang: हिंदी</option><option value="Tamil">Lang: தமிழ்</option><option value="Bengali">Lang: বাংলা</option></select>
+                  <select class="chat-language" id="noteLanguage" aria-label="Mic and note language"><option value="en-IN">Lang: EN</option><option value="hi-IN">Lang: हिंदी</option><option value="ta-IN">Lang: தமிழ்</option><option value="bn-IN">Lang: বাংলা</option></select>
                 </div>
                 <div class="composer-actions">
                   <button class="chat-mic" id="symptomMic" aria-label="Tap to speak"><svg class="mic-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Speak</span></button>
@@ -620,6 +634,8 @@
       if (priceMic) priceMic.onclick = () => toggleDictation(priceMic, $("priceMedicine"));
       const priceUpload = $("priceUpload");
       if (priceUpload) priceUpload.onchange = () => priceUpload.files[0] && showToast("Photo selected. Demo cannot read prescription text.");
+      const noteLanguage = $("noteLanguage");
+      if (noteLanguage) noteLanguage.onchange = () => setLanguage(noteLanguage.value);
       document.querySelectorAll("[data-prompt]").forEach((button) => button.onclick = () => {
         const input = $("symptomInput");
         if (input) { input.value = button.dataset.prompt; input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
@@ -639,7 +655,7 @@
       setLoading(true, "Preparing a review draft…");
       window.setTimeout(() => {
         setLoading(false);
-        const language = $("noteLanguage").value;
+        const language = languageNames[$("noteLanguage").value] || languageNames[state.language];
         $("noteReview").innerHTML = `<div class="draft"><h3>Review your note · Preferred: ${safeText(language)}</h3><p>${safeText(pendingNote)}</p><div class="fineprint">This demo keeps your original wording. Translation and sending are not connected.</div><label class="confirm"><input type="checkbox" id="confirmNote"><span>I reviewed this note and want to save it to this device.</span></label><button class="primary full" id="saveNote">Save reviewed note</button></div>`;
         $("noteReview").scrollIntoView({ behavior: "smooth", block: "nearest" });
         $("saveNote").onclick = () => {
@@ -803,7 +819,7 @@
         activeSpeechButton = button;
         activeSpeechTarget = target;
         speechBaseText = target.value.trim();
-        speechRecognition.lang = $("languageSelect").value;
+        speechRecognition.lang = state.language || $("languageSelect").value;
         try { speechRecognition.start(); isRecording = true; button.classList.add("recording"); button.querySelector("span:last-child").textContent = "Stop speaking"; }
         catch { showToast("Allow microphone access, then try again."); }
       } else speechRecognition.stop();
@@ -819,7 +835,7 @@
     $("closeMenu").onclick = closeMenu;
     $("menuBackdrop").onclick = closeMenu;
     document.querySelectorAll(".menu-nav button, .menu-profile").forEach((button) => button.onclick = () => navigate(button.dataset.page));
-    $("languageSelect").onchange = () => showToast("Language set for app speech input. Translation is not connected in this demo.");
+    $("languageSelect").onchange = () => setLanguage($("languageSelect").value);
     $("dialogOverlay").onclick = (event) => { if (event.target === $("dialogOverlay")) closeDialog(); };
 
     if (state.profile) showApp();
